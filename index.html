@@ -38,6 +38,10 @@ function validateForm() {
     let email = document.getElementById("email").value.trim();
     let password = document.getElementById("password").value.trim();
 
+    console.log("Name:", name);
+    console.log("Email:", email);
+    console.log("Password:", password);
+
     document.getElementById("nameError").innerHTML = "";
     document.getElementById("emailError").innerHTML = "";
     document.getElementById("passwordError").innerHTML = "";
@@ -45,22 +49,30 @@ function validateForm() {
     let isValid = true;
 
     if (name === "") {
+        console.log("Name validation failed");
         document.getElementById("nameError").innerHTML = "Name is required";
         isValid = false;
     }
 
     let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
     if (email === "") {
+        console.log("Email validation failed - empty");
         document.getElementById("emailError").innerHTML = "Email is required";
         isValid = false;
     } else if (!email.match(emailPattern)) {
+        console.log("Email validation failed - invalid format");
         document.getElementById("emailError").innerHTML = "Enter valid email";
         isValid = false;
     }
 
     if (password.length < 6) {
+        console.log("Password validation failed");
         document.getElementById("passwordError").innerHTML = "Password must be at least 6 characters";
         isValid = false;
+    }
+
+    if (isValid) {
+        console.log("Form submitted successfully!");
     }
 
     return isValid;
